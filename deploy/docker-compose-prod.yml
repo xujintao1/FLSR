@@ -1,0 +1,42 @@
+name: 'file-share-prod'
+
+services:
+  backend:
+    image: file-share-backend:latest
+    container_name: file-share-backend
+    restart: always
+    ports:
+      - "7801:7801"
+    environment:
+      TZ: Asia/Shanghai
+      SERVER_PORT: 7801
+      SPRING_DATASOURCE_URL: jdbc:mysql://192.168.17.241:3306/fileshare_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: fileshare_admin
+      SPRING_DATASOURCE_PASSWORD: Zh@156088.
+      # === OA系统集成配置 ===
+      OA_API_URL: https://oa.ahzhongheng.com/api
+      OA_CALLBACK_URL: http://rlxz.ahzhongheng.com/api/oa/callback/status
+    volumes:
+      - backend_uploads:/app/uploads
+    networks:
+      - app-network
+
+  frontend:
+    image: file-share-frontend:latest
+    container_name: file-share-frontend
+    restart: always
+    ports:
+      - "7800:7800"
+    environment:
+      TZ: Asia/Shanghai
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  backend_uploads:

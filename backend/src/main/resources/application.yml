@@ -1,0 +1,59 @@
+server:
+  port: ${SERVER_PORT:7801}
+
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:7802/file_share?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  servlet:
+    multipart:
+      max-file-size: 1024MB
+      max-request-size: 1024MB
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.hr.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: hr-admin-secret-key-2024
+  expiration: 86400000
+
+logging:
+  level:
+    com.hr: debug
+
+# 文件上传
+file:
+  upload-path: ${FILE_UPLOAD_PATH:/app/uploads}
+
+# MinIO对象存储配置
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://192.168.17.243:7111}
+  access-key: ${MINIO_ACCESS_KEY:zhongheng}
+  secret-key: ${MINIO_SECRET_KEY:zh156088}
+  bucket: ${MINIO_BUCKET:zhongheng}
+  base-path: ${MINIO_BASE_PATH:hr}
+  files-path: ${MINIO_FILES_PATH:fileshare}
+
+springfox:
+  documentation:
+    swagger-ui:
+      enabled: true
+
+# OA系统API配置
+oa:
+  api:
+    base-url: ${OA_API_URL:https://oa.ahzhongheng.com/api}
+  callback:
+    url: ${OA_CALLBACK_URL:https://rlxz.ahzhongheng.com/api/oa/callback/status}

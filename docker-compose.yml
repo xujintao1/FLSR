@@ -1,0 +1,66 @@
+name: 'file-share'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: file-share-mysql
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: file_share
+      MYSQL_USER: file_user
+      MYSQL_PASSWORD: file123456
+    ports:
+      - "7802:7802"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --port=7802 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: file-share-backend
+    ports:
+      - "7801:7801"
+    environment:
+      TZ: Asia/Shanghai
+      SERVER_PORT: 7801
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:7802/file_share?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: file_user
+      SPRING_DATASOURCE_PASSWORD: file123456
+      # === OA系统集成配置 ===
+      OA_API_URL: ${OA_API_URL:-https://oa.ahzhongheng.com/api}
+      OA_CALLBACK_URL: ${OA_CALLBACK_URL:-http://rlxz.ahzhongheng.com/api/oa/callback/status}
+    volumes:
+      - backend_uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - app-network
+
+  frontend:
+    build: ./frontend
+    container_name: file-share-frontend
+    ports:
+      - "7800:7800"
+    environment:
+      TZ: Asia/Shanghai
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  backend_uploads:

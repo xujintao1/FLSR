@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect x="4" y="2" width="24" height="28" rx="3" fill="#2E7D32"/>
+  <path d="M10 8h5v4h-5zM17 8h5v4h-5zM10 14h5v4h-5zM17 14h5v4h-5z" fill="#fff" opacity="0.5"/>
+  <text x="16" y="26" text-anchor="middle" font-size="6" font-weight="bold" fill="#fff" font-family="Arial">XLS</text>
+</svg>

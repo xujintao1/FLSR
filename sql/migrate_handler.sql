@@ -1,0 +1,7 @@
+-- 创建办理人表
+CREATE TABLE IF NOT EXISTS hr_handler (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    handler_info VARCHAR(100) COMMENT '办理人信息(格式: 姓名/电话)',
+    sort INT DEFAULT 0 COMMENT '排序',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='办理人表';
